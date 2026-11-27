@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ไอเลิฟเปาาาาา 😍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --card1: rgba(255,255,255,0.30);
+    --card2: rgba(255,255,255,0.30);
+    --glass-border: rgba(255,255,255,0.65);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#fad0fa,#e9d5ff,#d8eaff);
+    color: #59434b;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 36px;
+    color: #bd6c96;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #987b9a;
+    margin-bottom: 35px;
+}
+
+/* การ์ดกระจก */
+.people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.person {
+    display: block;
+    padding: 15px;
+    border-radius: 25px;
+
+    background: var(--card-color, rgba(255,255,255,0.3));
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid var(--glass-border);
+
+    box-shadow:
+        0 8px 32px rgba(80,50,100,0.12),
+        inset 0 1px 1px rgba(255,255,255,0.7);
+
+    transition: 0.3s;
+
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* แสงสะท้อนบนกระจก */
+.person::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.35),
+        transparent 45%,
+        rgba(255,255,255,0.08)
+    );
+    pointer-events: none;
+}
+
+.person:hover {
+    transform: translateY(-7px) scale(1.02);
+    box-shadow:
+        0 15px 40px rgba(80,50,100,0.2),
+        inset 0 1px 1px white;
+}
+
+.person:active {
+    transform: scale(0.97);
+}
+
+.person img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 17px;
+    position: relative;
+    z-index: 1;
+}
+
+.person h2 {
+    font-size: 21px;
+    color: #a95480;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.person p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #735b6b;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+/* เลือกสีการ์ด */
+.color-section {
+    margin-top: 28px;
+}
+
+.color-section h3 {
+    font-size: 14px;
+    color: #987b9a;
+    margin-bottom: 12px;
+}
+
+.color-groups {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.color-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.color-label {
+    font-size: 12px;
+    color: #806d8a;
+}
+
+.color-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 2px solid white;
+    cursor: pointer;
+    box-shadow: 0 2px 7px #0002;
+    transition: 0.2s;
+}
+
+.color-btn:hover {
+    transform: scale(1.2);
+}
+
+.color-btn.active {
+    outline: 2px solid #a86d98;
+    outline-offset: 2px;
+}
+
+/* สี */
+.pink {
+    background: rgba(255,160,190,0.45);
+}
+
+.blue {
+    background: rgba(120,190,255,0.45);
+}
+
+.purple {
+    background: rgba(190,150,255,0.45);
+}
+
+.green {
+    background: rgba(140,220,180,0.45);
+}
+
+.white {
+    background: rgba(255,255,255,0.55);
+}
+
+.peach {
+    background: rgba(255,190,150,0.45);
+}
+
+/* เพลง */
+.music-box {
+    margin-top: 30px;
+}
+
+.music-btn {
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: #a95480;
+    border: 1px solid white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #0001;
+    transition: 0.3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.65);
+}
+
+.music-status {
+    margin-top: 12px;
+    color: #987b9a;
+    font-size: 13px;
+}
+
+.progress {
+    width: 200px;
+    height: 5px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 10px;
+    margin: 12px auto;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #d77d9d;
+}
+
+/* ท้ายเว็บ */
+.footer {
+    margin-top: 35px;
+    color: #a76b95;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* หัวใจ */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: float 6s linear forwards;
+    z-index: 0;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* มือถือ */
+@media (max-width: 550px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .subtitle {
+        margin-bottom: 25px;
+    }
+
+    .people {
+        gap: 12px;
+    }
+
+    .person {
+        padding: 9px;
+        border-radius: 17px;
+    }
+
+    .person img {
+        border-radius: 12px;
+    }
+
+    .person h2 {
+        font-size: 16px;
+        margin-top: 12px;
+    }
+
+    .person p {
+        font-size: 12px;
+    }
+
+    .color-groups {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Our Little World ♡</h1>
+
+    <div class="subtitle">
+        เรื่องราวเล็ก ๆ ของเราสองคน 💗
+    </div>
+
+    <div class="people">
+
+        <!-- คนที่ 1 -->
+        <a href="https://www.instagram.com/kuea_.09zn/?__pwa=1"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="person"
+           id="card1">
+
+            <img src="photo/photo1.png" alt="My Photo">
+
+            <h2>เกื้ออ</h2>
+
+            <p>
+                เป็นคนธรรมดา ๆ คนหนึ่ง<br>
+                ที่รักเปามากกกๆ<br>
+                มีความสุขกับอ้วนนที่สุดดด
+            </p>
+
+        </a>
+
+        <!-- คนที่ 2 -->
+        <a href="https://www.instagram.com/poapoazaza/?__pwa=1"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="person"
+           id="card2">
+
+            <img src="photo/photo2.jpg" alt="Your Photo">
+
+            <h2>เปาา</h2>
+
+            <p>
+                เป็นคนที่มีความหมาย<br>
+                กับตัวเค้ามากกกกก<br>
+                และอยากมีความสุขไปด้วยกันนานนๆ
+            </p>
+
+        </a>
+
+    </div>
+
+    <!-- เลือกสีการ์ด -->
+    <div class="color-section">
+
+        <h3>🎨 เลือกสีการ์ดของเรา</h3>
+
+        <div class="color-groups">
+
+            <div class="color-group">
+                <span class="color-label">เกื้ออ</span>
+
+                <button class="color-btn pink active"
+                    onclick="changeColor(1,'pink',this)"
+                    aria-label="ชมพู"></button>
+
+                <button class="color-btn blue"
+                    onclick="changeColor(1,'blue',this)"
+                    aria-label="ฟ้า"></button>
+
+                <button class="color-btn purple"
+                    onclick="changeColor(1,'purple',this)"
+                    aria-label="ม่วง"></button>
+
+                <button class="color-btn green"
+                    onclick="changeColor(1,'green',this)"
+                    aria-label="เขียว"></button>
+
+                <button class="color-btn white"
+                    onclick="changeColor(1,'white',this)"
+                    aria-label="ขาว"></button>
+
+                <button class="color-btn peach"
+                    onclick="changeColor(1,'peach',this)"
+                    aria-label="พีช"></button>
+            </div>
+
+            <div class="color-group">
+                <span class="color-label">เปาา</span>
+
+                <button class="color-btn pink active"
+                    onclick="changeColor(2,'pink',this)"
+                    aria-label="ชมพู"></button>
+
+                <button class="color-btn blue"
+                    onclick="changeColor(2,'blue',this)"
+                    aria-label="ฟ้า"></button>
+
+                <button class="color-btn purple"
+                    onclick="changeColor(2,'purple',this)"
+                    aria-label="ม่วง"></button>
+
+                <button class="color-btn green"
+                    onclick="changeColor(2,'green',this)"
+                    aria-label="เขียว"></button>
+
+                <button class="color-btn white"
+                    onclick="changeColor(2,'white',this)"
+                    aria-label="ขาว"></button>
+
+                <button class="color-btn peach"
+                    onclick="changeColor(2,'peach',this)"
+                    aria-label="พีช"></button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- เพลง -->
+    <div class="music-box">
+
+        <button class="music-btn" id="musicBtn"
+                onclick="toggleMusic()">
+            ▶ เล่นเพลงของเรา
+        </button>
+
+        <div class="music-status" id="musicStatus">
+            เพลงพิเศษสำหรับเธอ 🥰
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="music-status" id="timeText">
+            00:00 / 00:30
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love ♡
+        <br>
+        ขอบคุณที่เข้ามาในชีวิตเค้าาา.
+    </div>
+
+</div>
+
+<audio id="myMusic" preload="metadata">
+    <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* เปลี่ยนสีการ์ด */
+const colors = {
+    pink: 'rgba(255,160,190,0.45)',
+    blue: 'rgba(120,190,255,0.45)',
+    purple: 'rgba(190,150,255,0.45)',
+    green: 'rgba(140,220,180,0.45)',
+    white: 'rgba(255,255,255,0.55)',
+    peach: 'rgba(255,190,150,0.45)'
+};
+
+function changeColor(number, color, button) {
+
+    const card = document.getElementById('card' + number);
+
+    card.style.setProperty('--card-color', colors[color]);
+
+    const group = button.parentElement;
+
+    group.querySelectorAll('.color-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+
+/* ระบบเพลง */
+const music = document.getElementById("myMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicStatus = document.getElementById("musicStatus");
+const progressBar = document.getElementById("progressBar");
+const timeText = document.getElementById("timeText");
+
+const MAX_TIME = 30;
+let playing = false;
+
+function formatTime(seconds) {
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+
+    return String(min).padStart(2, "0") + ":" +
+           String(sec).padStart(2, "0");
+}
+
+async function toggleMusic() {
+
+    if (!playing) {
+
+        try {
+            if (music.currentTime >= MAX_TIME || music.ended) {
+                music.currentTime = 0;
+            }
+
+            await music.play();
+
+            playing = true;
+
+            musicBtn.innerHTML = "⏸ หยุดเพลง";
+            musicStatus.innerHTML = "กำลังเล่นเพลงให้เธอฟัง 💗";
+
+        } catch (error) {
+            musicStatus.innerHTML =
+                "เปิดเพลงไม่ได้ กรุณาตรวจสอบไฟล์ love.mp3";
+        }
+
+    } else {
+
+        music.pause();
+        playing = false;
+
+        musicBtn.innerHTML = "▶ เล่นเพลงของเรา";
+        musicStatus.innerHTML = "หยุดเพลงแล้ว 😘";
+    }
+}
+
+music.addEventListener("timeupdate", () => {
+
+    const current = Math.min(music.currentTime, MAX_TIME);
+
+    progressBar.style.width =
+        (current / MAX_TIME * 100) + "%";
+
+    timeText.innerHTML =
+        formatTime(current) + " / 00:30";
+
+    if (current >= MAX_TIME) {
+
+        music.pause();
+        music.currentTime = MAX_TIME;
+
+        playing = false;
+
+        musicBtn.innerHTML = "▶ เล่นเพลงอีกครั้ง";
+        musicStatus.innerHTML = "เพลงจบแล้ว ขอบคุณที่ฟังนะ 💗";
+    }
+});
+
+music.addEventListener("ended", () => {
+
+    playing = false;
+
+    musicBtn.innerHTML = "▶ เล่นเพลงอีกครั้ง";
+    musicStatus.innerHTML = "เพลงจบแล้ว 💗";
+});
+
+/* หัวใจลอย */
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+
+}, 900);
+
+</script>
+
+</body>
+</html>
